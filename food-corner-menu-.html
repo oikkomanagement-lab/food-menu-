@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফুড কর্নার | Happy Moment Create</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-deep:#1B4332;
+  --green-mid:#2D6A4F;
+  --green-pale:#E7F0EA;
+  --saffron:#E8A33D;
+  --saffron-deep:#C9821F;
+  --chili:#C1443C;
+  --ivory:#FBF3E7;
+  --charcoal:#201A18;
+  --paper:#FFFDF8;
+  --line:#E4D9C4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--ivory);color:var(--charcoal);font-family:'Hind Siliguri',sans-serif;overflow-x:hidden;}
+body{padding-bottom:70px;}
+h1,h2,h3,.display{font-family:'Baloo Da 2',sans-serif;}
+.num{font-family:'Poppins',sans-serif;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+
+/* ---------- HEADER ---------- */
+.topbar{
+  background:var(--green-deep);
+  color:var(--ivory);
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo-mark{
+  width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--saffron), var(--saffron-deep));
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  border:2px solid var(--ivory);
+  flex-shrink:0;
+}
+.brand-text .name{font-family:'Baloo Da 2',sans-serif;font-weight:700;font-size:20px;line-height:1.1;letter-spacing:.3px;}
+.brand-text .tag{font-size:10.5px;letter-spacing:1.5px;color:var(--saffron);font-weight:600;text-transform:uppercase;font-family:'Poppins',sans-serif;}
+.halal-chip{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.35);
+  padding:4px 9px;border-radius:20px;font-size:11.5px;font-weight:600;
+}
+.cart-btn{
+  position:relative;background:#fff;color:var(--green-deep);
+  width:42px;height:42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  box-shadow:0 3px 8px rgba(0,0,0,.25);
+  animation:cartPulse 2.4s ease-in-out infinite, cartGlow 2.4s ease-in-out infinite;
+}
+.cart-count{
+  position:absolute;top:-5px;right:-5px;background:var(--chili);color:#fff;
+  font-size:10.5px;font-weight:700;min-width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;
+  border:2px solid var(--ivory);
+}
+
+/* ---------- OFFER BANNER (signature: hanging signboard) ---------- */
+.offer-wrap{padding:16px 16px 4px;}
+.offer-frame{
+  position:relative;border-radius:16px;overflow:hidden;
+  border:3px solid var(--green-deep);
+  box-shadow:0 6px 0 rgba(27,67,50,.15), 0 8px 18px rgba(0,0,0,.12);
+}
+.offer-track{display:flex;transition:transform .55s cubic-bezier(.65,0,.35,1);}
+.offer-slide{
+  min-width:100%;padding:20px 18px;
+  background:linear-gradient(135deg,var(--chili),#8f2d27);
+  color:#fff;position:relative;min-height:118px;
+  display:flex;flex-direction:column;justify-content:center;gap:6px;
+}
+.offer-slide::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.13) 1.5px, transparent 1.5px);
+  background-size:14px 14px;opacity:.5;
+}
+.offer-eyebrow{font-family:'Poppins',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--saffron);font-weight:600;position:relative;}
+.offer-title{font-family:'Baloo Da 2',sans-serif;font-size:22px;font-weight:700;position:relative;line-height:1.25;}
+.offer-sub{font-size:13.5px;opacity:.92;position:relative;}
+.offer-tap{font-size:10.5px;opacity:.8;position:relative;margin-top:6px;font-family:'Poppins',sans-serif;letter-spacing:.3px;}
+.offer-dots{display:flex;gap:6px;justify-content:center;padding:10px 0;}
+.offer-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .3s;}
+.offer-dot.active{background:var(--chili);width:20px;border-radius:5px;}
+
+/* ---------- HOME / CATEGORY GRID ---------- */
+.section-title{padding:22px 16px 10px;display:flex;align-items:baseline;gap:8px;}
+.section-title h2{font-size:19px;color:var(--green-deep);}
+.section-title span{font-size:12px;color:#8a7a63;font-family:'Poppins',sans-serif;}
+
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 16px 20px;}
+.cat-ticket{
+  background:var(--paper);
+  border:1.5px dashed var(--green-mid);
+  border-radius:14px;
+  padding:16px 12px 14px;
+  text-align:center;
+  position:relative;
+  transition:transform .15s;
+}
+.cat-ticket:active{transform:scale(.96);}
+.cat-ticket::before,.cat-ticket::after{
+  content:"";position:absolute;top:50%;width:14px;height:14px;
+  background:var(--ivory);border-radius:50%;transform:translateY(-50%);
+  border:1.5px dashed var(--green-mid);
+}
+.cat-ticket::before{left:-8px;}
+.cat-ticket::after{right:-8px;}
+.cat-emoji{font-size:34px;margin-bottom:6px;}
+.cat-name{font-family:'Baloo Da 2',sans-serif;font-weight:700;font-size:16px;color:var(--green-deep);}
+.cat-count{font-size:11.5px;color:#8a7a63;margin-top:2px;font-family:'Poppins',sans-serif;}
+.cat-badge{
+  position:absolute;top:8px;right:8px;background:var(--green-pale);color:var(--green-deep);
+  font-size:9px;font-weight:700;padding:2px 6px;border-radius:6px;
+}
+
+/* ---------- CATEGORY / MENU PAGE ---------- */
+.page{display:none;}
+.page.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.page-header{
+  padding:14px 16px;display:flex;align-items:center;gap:10px;
+  background:var(--green-deep);color:var(--ivory);position:sticky;top:64px;z-index:40;
+}
+.back-btn{
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ivory);
+}
+.page-header h2{font-size:18px;font-family:'Baloo Da 2',sans-serif;}
+.page-header .halal-chip{margin-left:auto;}
+
+.menu-list{padding:14px 16px 30px;display:flex;flex-direction:column;gap:14px;}
+.menu-item{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:12px;display:flex;gap:12px;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.item-thumb{
+  width:72px;height:72px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green-pale),#d9ead9);
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+}
+.item-info{flex:1;min-width:0;}
+.item-top{display:flex;justify-content:space-between;gap:8px;}
+.item-name{font-weight:600;font-size:15px;color:var(--charcoal);}
+.item-price{font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-deep);font-size:14.5px;white-space:nowrap;}
+.item-desc{font-size:12px;color:#8a7a63;margin-top:2px;line-height:1.4;}
+.item-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:8px;}
+.water-options{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;
+}
+.water-label{font-size:11.5px;color:#8a7a63;font-weight:600;}
+.w-opt{
+  display:flex;align-items:center;gap:4px;font-size:11px;color:var(--green-mid);
+  background:var(--green-pale);padding:4px 8px;border-radius:20px;font-weight:600;
+}
+.w-opt input{accent-color:var(--green-deep);width:13px;height:13px;}
+.add-btn{
+  background:var(--saffron);color:var(--green-deep);font-weight:700;font-size:12.5px;
+  padding:7px 14px;border-radius:20px;white-space:nowrap;transition:transform .12s;
+  font-family:'Poppins',sans-serif;
+}
+.add-btn:active{transform:scale(.92);}
+.add-btn.added{background:var(--green-mid);color:#fff;}
+
+/* ---------- CART DRAWER ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(20,15,10,.5);z-index:60;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.overlay.open{opacity:1;pointer-events:auto;}
+.drawer{
+  position:fixed;right:0;top:0;bottom:0;width:88%;max-width:400px;
+  background:var(--ivory);z-index:70;transform:translateX(100%);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{
+  background:var(--green-deep);color:var(--ivory);padding:16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.drawer-head h3{font-family:'Baloo Da 2',sans-serif;font-size:18px;}
+.close-btn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.15);color:var(--ivory);font-size:16px;}
+.cart-items{flex:1;overflow-y:auto;padding:12px 16px;}
+.empty-cart{text-align:center;padding:50px 20px;color:#8a7a63;}
+.empty-cart .e{font-size:44px;margin-bottom:10px;}
+.cart-row{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;margin-bottom:9px;
+}
+.cart-row .cn{font-weight:600;font-size:13.5px;}
+.cart-row .cw{font-size:11px;color:var(--green-mid);}
+.cart-row .cp{font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;}
+.qty-ctrl{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.qty-ctrl button{
+  width:22px;height:22px;border-radius:50%;background:var(--green-pale);color:var(--green-deep);
+  font-weight:700;font-size:13px;
+}
+.qty-ctrl span{font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;min-width:14px;text-align:center;}
+.remove-x{color:var(--chili);font-size:18px;padding:4px;}
+
+.drawer-foot{padding:14px 16px 18px;border-top:1px solid var(--line);background:var(--paper);}
+.sum-row{display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0;color:#5c5347;}
+.sum-row.total{font-weight:700;font-size:16.5px;color:var(--green-deep);border-top:1px dashed var(--line);margin-top:6px;padding-top:9px;}
+.delivery-note{font-size:11px;color:var(--saffron-deep);background:#FFF6E6;padding:6px 9px;border-radius:8px;margin:6px 0;line-height:1.4;}
+
+.pay-options{display:flex;gap:8px;margin:10px 0;}
+.pay-opt{
+  flex:1;border:1.5px solid var(--line);border-radius:10px;padding:9px;text-align:center;font-size:12px;font-weight:600;
+}
+.pay-opt.active{border-color:var(--green-deep);background:var(--green-pale);color:var(--green-deep);}
+.pay-opt.disabled{opacity:.55;position:relative;}
+.pay-opt .soon{display:block;font-size:9.5px;color:var(--chili);font-weight:700;margin-top:2px;}
+.bikash-info{
+  background:#FCE9EF;border:1px solid #E85A9B;color:#9c1c5c;
+  font-size:11.5px;line-height:1.5;padding:9px 11px;border-radius:10px;margin:2px 0 10px;
+}
+
+.wa-btn{
+  width:100%;background:var(--green-deep);color:#fff;padding:14px;border-radius:12px;
+  font-family:'Baloo Da 2',sans-serif;font-weight:700;font-size:16px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 12px rgba(27,67,50,.3);
+}
+.wa-btn:active{transform:scale(.98);}
+
+/* ---------- FLOATING CART (bottom mobile) ---------- */
+.floating-bar{
+  position:fixed;left:16px;right:16px;bottom:14px;z-index:45;
+  background:var(--green-deep);color:#fff;border-radius:16px;
+  padding:12px 16px;display:none;align-items:center;justify-content:space-between;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+.floating-bar.show{display:flex;}
+.floating-bar .fb-left{font-size:12.5px;}
+.floating-bar .fb-left b{font-family:'Poppins',sans-serif;font-size:15px;display:block;}
+.floating-bar .fb-btn{background:var(--saffron);color:var(--green-deep);padding:9px 16px;border-radius:20px;font-weight:700;font-size:13px;}
+
+/* footer */
+.site-footer{padding:26px 16px 10px;text-align:center;color:#9a8c76;font-size:11.5px;line-height:1.7;}
+.site-footer .fh{color:var(--green-mid);font-weight:600;}
+
+.toast{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-10px);
+  background:var(--charcoal);color:#fff;padding:9px 18px;border-radius:20px;font-size:12.5px;
+  z-index:90;opacity:0;pointer-events:none;transition:all .3s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(min-width:480px){
+  .cat-grid{grid-template-columns:repeat(3,1fr);}
+}
+
+/* ---------- INTRO SPLASH ---------- */
+.splash{
+  position:fixed;inset:0;z-index:200;
+  background:linear-gradient(135deg,var(--green-deep) 0%,#12261d 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:opacity .6s ease;
+}
+.splash.fade-out{opacity:0;pointer-events:none;}
+.splash-inner{position:relative;width:100%;height:60px;}
+.splash-line1,.splash-line2{
+  position:absolute;left:0;right:0;top:0;
+  font-family:'Baloo Da 2',sans-serif;font-weight:800;font-size:clamp(22px,7vw,32px);
+  color:#fff;letter-spacing:.4px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .65s cubic-bezier(.6,0,.35,1), opacity .5s ease;
+}
+.splash-line1{transform:translateY(0);opacity:1;}
+.splash-line1.slide-down-out{transform:translateY(90px);opacity:0;}
+.splash-line2{transform:translateY(-90px);opacity:0;color:var(--saffron);}
+.splash-line2.slide-in{transform:translateY(0);opacity:1;}
+
+/* ---------- CART ICON ANIMATION ---------- */
+@keyframes cartPulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+@keyframes cartGlow{
+  0%,100%{box-shadow:0 3px 8px rgba(0,0,0,.25),0 0 0 0 rgba(255,255,255,.5);}
+  50%{box-shadow:0 3px 8px rgba(0,0,0,.25),0 0 0 6px rgba(255,255,255,0);}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO SPLASH ANIMATION -->
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <div class="splash-line1" id="splashLine1">✨ Happy Moment Create</div>
+    <div class="splash-line2" id="splashLine2">🍽️ Good Food, Good Day</div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="brand">
+    <div class="logo-mark">🍛</div>
+    <div class="brand-text">
+      <div class="name">ফুড কর্নার</div>
+      <div class="tag">Happy Moment Create</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="cart-btn" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</div>
+
+<!-- ================= HOME PAGE ================= -->
+<div class="page active" id="page-home">
+
+  <div class="offer-wrap">
+    <div class="offer-frame">
+      <div class="offer-track" id="offerTrack"></div>
+    </div>
+    <div class="offer-dots" id="offerDots"></div>
+  </div>
+
+  <div class="section-title">
+    <h2>ক্যাটাগরি বেছে নিন</h2>
+    <span>Choose a category</span>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+
+  <div class="site-footer">
+    <div class="fh">ফুড কর্নার — ১০০% হালাল রেস্টুরেন্ট</div>
+    অর্ডার করতে হোয়াটসঅ্যাপে মেসেজ করুন: 01402525700<br>
+    সকাল ১০টা – রাত ১১টা খোলা থাকে
+  </div>
+</div>
+
+<!-- ================= MENU PAGE (dynamic content) ================= -->
+<div class="page" id="page-menu">
+  <div class="page-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <h2 id="menuPageTitle">ক্যাটাগরি</h2>
+  </div>
+  <div class="menu-list" id="menuList"></div>
+</div>
+
+<!-- FLOATING BAR -->
+<div class="floating-bar" id="floatingBar">
+  <div class="fb-left">মোট আইটেম <b id="fbCount">0</b></div>
+  <button class="fb-btn" onclick="openCart()">কার্ট দেখুন 🛒</button>
+</div>
+
+<!-- OVERLAY + CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>🛒 আপনার কার্ট</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="delivery-note">🛵 একই অর্ডারে যত খুশি আইটেম নিন — ডেলিভারি চার্জ মাত্র <b>৫০৳</b> একবারই! আলাদা অর্ডার করলে প্রতিবার আলাদা ডেলিভারি চার্জ প্রযোজ্য।</div>
+    <div class="sum-row"><span>সাবটোটাল</span><span class="num" id="sumSubtotal">৳0</span></div>
+    <div class="sum-row"><span>ডেলিভারি চার্জ</span><span class="num" id="sumDelivery">৳0</span></div>
+    <div class="sum-row total"><span>সর্বমোট</span><span class="num" id="sumTotal">৳0</span></div>
+
+    <div class="pay-options">
+      <div class="pay-opt active" id="pay_whatsapp" onclick="selectPayment('whatsapp')">✅ হোয়াটসঅ্যাপ</div>
+      <div class="pay-opt" id="pay_bikash" onclick="selectPayment('bikash')">📱 বিকাশ</div>
+      <div class="pay-opt disabled">💵 COD<span class="soon">শীঘ্রই আসছে</span></div>
+    </div>
+
+    <div class="bikash-info" id="bikashInfo" style="display:none;">
+      বিকাশ পার্সোনাল নাম্বার <b class="num">01402525700</b> এ Send Money করে স্ক্রিনশট হোয়াটসঅ্যাপে পাঠিয়ে দিন — অর্ডার কনফার্ম হয়ে যাবে।
+    </div>
+
+    <button class="wa-btn" id="waBtn" onclick="orderViaWhatsApp()">
+      📩 হোয়াটসঅ্যাপে অর্ডার করুন
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const WATER_HALF = 15;
+const WATER_FULL = 20;
+const DELIVERY_FEE = 50;
+const WHATSAPP_NUMBER = "8801402525700";
+
+const categories = [
+  {id:"biryani", name:"বিরিয়ানি ও খিচুড়ি", emoji:"🍚", desc:"খাসি, মুরগি ও কাচ্চি বিরিয়ানি"},
+  {id:"kabab", name:"কাবাব ও গ্রিল", emoji:"🍢", desc:"সিক কাবাব, চিকেন গ্রিল"},
+  {id:"fastfood", name:"ফাস্ট ফুড", emoji:"🍔", desc:"বার্গার, পিৎজা, ফ্রাই"},
+  {id:"chinese", name:"চাইনিজ", emoji:"🍜", desc:"নুডলস, চাউমিন, ফ্রাইড রাইস"},
+  {id:"drinks", name:"পানীয়", emoji:"🥤", desc:"জুস, লাচ্ছি, সফট ড্রিংক"},
+  {id:"dessert", name:"ডেজার্ট", emoji:"🍮", desc:"ফিরনি, মিষ্টি, আইসক্রিম"},
+];
+
+const menuData = {
+  biryani: [
+    {name:"কাচ্চি বিরিয়ানি (খাসি)", price:320, desc:"খাসির মাংস দিয়ে তৈরি ঐতিহ্যবাহী কাচ্চি", emoji:"🍛"},
+    {name:"মোরগ পোলাও", price:220, desc:"দেশি মুরগির সাথে ঘি পোলাও", emoji:"🍗"},
+    {name:"চিকেন বিরিয়ানি", price:190, desc:"বাসমতি চাল ও মশলাদার চিকেন", emoji:"🍚"},
+    {name:"ভুনা খিচুড়ি", price:150, desc:"ডিম ভাজি ও আচার সহ", emoji:"🥘"},
+  ],
+  kabab: [
+    {name:"বিফ সিক কাবাব", price:180, desc:"৪ পিস, স্পেশাল মশলায় তৈরি", emoji:"🍢"},
+    {name:"চিকেন টিক্কা", price:210, desc:"তন্দুরে গ্রিল করা রসালো টুকরা", emoji:"🍗"},
+    {name:"রেশমি কাবাব", price:230, desc:"নরম ও মাখনযুক্ত চিকেন কাবাব", emoji:"🍡"},
+    {name:"মিক্সড গ্রিল প্লাটার", price:390, desc:"বিফ, চিকেন ও কাবাবের সমাহার", emoji:"🍖"},
+  ],
+  fastfood: [
+    {name:"চিকেন বার্গার", price:150, desc:"ক্রিস্পি চিকেন প্যাটি, চিজ ও সস", emoji:"🍔"},
+    {name:"বিফ চিজ বার্গার", price:190, desc:"ডাবল প্যাটি ও মেল্টেড চিজ", emoji:"🍔"},
+    {name:"চিকেন পিৎজা (মিডিয়াম)", price:350, desc:"চিজ টপিং সহ ৮ স্লাইস", emoji:"🍕"},
+    {name:"ফ্রেঞ্চ ফ্রাই", price:100, desc:"ক্রিস্পি আলু ভাজা", emoji:"🍟"},
+  ],
+  chinese: [
+    {name:"চিকেন চাউমিন", price:160, desc:"সবজি ও চিকেন দিয়ে তৈরি", emoji:"🍜"},
+    {name:"বিফ ফ্রাইড রাইস", price:180, desc:"স্পেশাল সস দিয়ে ভাজা ভাত", emoji:"🍚"},
+    {name:"চিলি চিকেন", price:210, desc:"ঝাল ও মুচমুচে চিকেন", emoji:"🌶️"},
+    {name:"থাই স্যুপ", price:120, desc:"টক-ঝাল থাই স্টাইল স্যুপ", emoji:"🍲"},
+  ],
+  drinks: [
+    {name:"বোরহানি", price:60, desc:"ঠান্ডা মশলাদার টক দই পানীয়", emoji:"🥛"},
+    {name:"মাঠা / লাচ্ছি", price:70, desc:"মিষ্টি দই দিয়ে তৈরি", emoji:"🥤"},
+    {name:"তাজা ফলের জুস", price:90, desc:"মৌসুমি ফল দিয়ে তৈরি", emoji:"🧃"},
+    {name:"সফট ড্রিংক (ক্যান)", price:50, desc:"ঠান্ডা কোমল পানীয়", emoji:"🥤"},
+  ],
+  dessert: [
+    {name:"ফিরনি", price:70, desc:"দুধ ও চালের ঐতিহ্যবাহী মিষ্টান্ন", emoji:"🍮"},
+    {name:"রসমালাই", price:90, desc:"৪ পিস, দুধের সসে ভেজানো", emoji:"🍥"},
+    {name:"ভ্যানিলা আইসক্রিম কাপ", price:80, desc:"ঠান্ডা ও ক্রিমি স্বাদ", emoji:"🍨"},
+    {name:"গাজরের হালুয়া", price:100, desc:"ঘি ও বাদাম দিয়ে তৈরি", emoji:"🥕"},
+  ],
+};
+
+const offers = [
+  {title:"ফুল চিকেন ফ্রাই", sub:"পুরো একটি মুচমুচে ফ্রাই চিকেন", eyebrow:"অফার ০১", price:270},
+  {title:"বিফ চাপ", sub:"স্পেশাল মশলায় রান্না করা বিফ চাপ", eyebrow:"অফার ০২", price:290},
+  {title:"৪ ইন ১ চিকেন পোলাও কম্বো", sub:"পোলাও + চিকেন + সালাদ + ডিম একসাথে", eyebrow:"অফার ০৩", price:599},
+  {title:"বিরিয়ানি + কাবাব + বোরহানি", sub:"একজনের জন্য স্পেশাল প্যাক", eyebrow:"অফার ০৪", price:290},
+  {title:"স্পেশাল ফালুদা", sub:"ঠান্ডা মিষ্টি ও ক্রিমি স্বাদের ফালুদা", eyebrow:"অফার ০৫", price:190},
+];
+
+/* ================= STATE ================= */
+let cart = []; // {name, price, water, qty}
+let offerIndex = 0;
+let offerTimer = null;
+let selectedPayment = "whatsapp"; // whatsapp | bikash
+
+function selectPayment(method){
+  selectedPayment = method;
+  document.getElementById("pay_whatsapp").classList.toggle("active", method==="whatsapp");
+  document.getElementById("pay_bikash").classList.toggle("active", method==="bikash");
+  document.getElementById("bikashInfo").style.display = method==="bikash" ? "block" : "none";
+  playSound(700,0.07);
+}
+
+/* ================= SOUND ================= */
+let audioCtx = null;
+function playSound(freq=880, dur=0.09){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = "sine";
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  }catch(e){}
+}
+
+/* ================= RENDER: CATEGORIES ================= */
+function renderCategories(){
+  const grid = document.getElementById("catGrid");
+  grid.innerHTML = categories.map(c => `
+    <button class="cat-ticket" onclick="openCategory('${c.id}')">
+      <div class="cat-emoji">${c.emoji}</div>
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-count">${menuData[c.id].length}টি আইটেম</div>
+    </button>
+  `).join("");
+}
+
+/* ================= RENDER: OFFER BANNER ================= */
+function renderOffers(){
+  const track = document.getElementById("offerTrack");
+  const dots = document.getElementById("offerDots");
+  track.innerHTML = offers.map(o => `
+    <div class="offer-slide">
+      <div class="offer-eyebrow">${o.eyebrow}</div>
+      <div class="offer-title">${o.title} <span class="num">৳${o.price}</span></div>
+      <div class="offer-sub">${o.sub}</div>
+      <div class="offer-tap">👆 ট্যাপ করে কার্টে যোগ করুন</div>
+    </div>
+  `).join("");
+  dots.innerHTML = offers.map((_,i)=>`<div class="offer-dot ${i===0?'active':''}" data-i="${i}"></div>`).join("");
+
+  document.querySelectorAll(".offer-dot").forEach(d=>{
+    d.addEventListener("click", ()=>{ goToOffer(parseInt(d.dataset.i)); resetOfferTimer(); });
+  });
+  const frame = document.querySelector(".offer-frame");
+  let downX = null, dragged = false;
+
+  frame.addEventListener("click", ()=>{
+    if(dragged){ dragged=false; return; } // don't fire add-to-cart after a swipe
+    addOfferToCart(offerIndex);
+  });
+
+  function dragStart(x){ downX = x; dragged = false; clearInterval(offerTimer); }
+  function dragEnd(x){
+    if(downX===null) return;
+    const diff = x - downX;
+    if(Math.abs(diff) > 35){
+      dragged = true;
+      if(diff < 0) offerIndex = (offerIndex+1) % offers.length; // swipe left -> next
+      else offerIndex = (offerIndex-1+offers.length) % offers.length; // swipe right -> prev
+      goToOffer(offerIndex);
+      playSound(650,0.06);
+    }
+    downX = null;
+    startOfferAutoSlide();
+  }
+  frame.addEventListener("touchstart", e=>dragStart(e.touches[0].clientX), {passive:true});
+  frame.addEventListener("touchend", e=>dragEnd(e.changedTouches[0].clientX));
+  frame.addEventListener("mousedown", e=>dragStart(e.clientX));
+  frame.addEventListener("mouseup", e=>dragEnd(e.clientX));
+  frame.addEventListener("mouseleave", ()=>{ downX=null; });
+
+  startOfferAutoSlide();
+}
+function goToOffer(i){
+  offerIndex = i;
+  document.getElementById("offerTrack").style.transform = `translateX(-${i*100}%)`;
+  document.querySelectorAll(".offer-dot").forEach((d,idx)=>d.classList.toggle("active", idx===i));
+}
+function startOfferAutoSlide(){
+  offerTimer = setInterval(()=>{
+    offerIndex = (offerIndex+1) % offers.length;
+    goToOffer(offerIndex);
+  }, 3100);
+}
+function resetOfferTimer(){
+  clearInterval(offerTimer);
+  startOfferAutoSlide();
+}
+
+/* ================= NAVIGATION ================= */
+function openCategory(catId){
+  playSound(600,0.07);
+  const cat = categories.find(c=>c.id===catId);
+  document.getElementById("menuPageTitle").textContent = cat.name;
+  renderMenu(catId);
+  document.getElementById("page-home").classList.remove("active");
+  document.getElementById("page-menu").classList.add("active");
+  window.scrollTo({top:0, behavior:"instant"});
+}
+function goHome(){
+  playSound(500,0.07);
+  document.getElementById("page-menu").classList.remove("active");
+  document.getElementById("page-home").classList.add("active");
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+/* ================= RENDER: MENU LIST ================= */
+function renderMenu(catId){
+  const list = document.getElementById("menuList");
+  const items = menuData[catId];
+  list.innerHTML = items.map((it, idx) => {
+    const uid = catId + "_" + idx;
+    return `
+    <div class="menu-item">
+      <div class="item-thumb">${it.emoji}</div>
+      <div class="item-info">
+        <div class="item-top">
+          <div class="item-name">${it.name}</div>
+          <div class="item-price num">৳${it.price}</div>
+        </div>
+        <div class="item-desc">${it.desc}</div>
+        <div class="water-options">
+          <span class="water-label">💧 পানি:</span>
+          <label class="w-opt"><input type="radio" name="water_${uid}" value="none" checked> নাই</label>
+          <label class="w-opt"><input type="radio" name="water_${uid}" value="half"> হাফ লিটার <span class="num">+৳${WATER_HALF}</span></label>
+          <label class="w-opt"><input type="radio" name="water_${uid}" value="full"> ১ লিটার <span class="num">+৳${WATER_FULL}</span></label>
+        </div>
+        <div class="item-bottom" style="justify-content:flex-end;">
+          <button class="add-btn" id="add_${uid}" onclick="addToCart('${uid}','${it.name.replace(/'/g,"\\'")}',${it.price})">যোগ করুন +</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+/* ================= CART LOGIC ================= */
+function addToCart(uid, name, price){
+  const waterSelected = document.querySelector(`input[name="water_${uid}"]:checked`).value; // none | half | full
+  const existing = cart.find(c => c.name===name && c.water===waterSelected);
+  if(existing){ existing.qty += 1; }
+  else{ cart.push({name, price, water:waterSelected, qty:1}); }
+
+  playSound(920,0.1);
+  const btn = document.getElementById("add_"+uid);
+  btn.textContent = "✓ যোগ হয়েছে";
+  btn.classList.add("added");
+  setTimeout(()=>{ btn.textContent="যোগ করুন +"; btn.classList.remove("added"); }, 900);
+
+  const waterLabel = waterSelected==="half" ? " + হাফ লিটার পানি" : waterSelected==="full" ? " + ১ লিটার পানি" : "";
+  showToast(`${name}${waterLabel} কার্টে যোগ হয়েছে`);
+  updateCartUI();
+}
+function waterPrice(w){
+  if(w==="half") return WATER_HALF;
+  if(w==="full") return WATER_FULL;
+  return 0;
+}
+function addOfferToCart(idx){
+  const o = offers[idx];
+  const existing = cart.find(c => c.name===o.title && c.water==="none");
+  if(existing){ existing.qty += 1; }
+  else{ cart.push({name:o.title, price:o.price, water:"none", qty:1}); }
+  playSound(920,0.1);
+  showToast(`🎉 ${o.title} কার্টে যোগ হয়েছে`);
+  updateCartUI();
+}
+function changeQty(idx, delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty <= 0) cart.splice(idx,1);
+  playSound(delta>0?780:420,0.06);
+  updateCartUI();
+}
+function cartTotals(){
+  let subtotal = 0, count = 0;
+  cart.forEach(c=>{
+    subtotal += (c.price + waterPrice(c.water)) * c.qty;
+    count += c.qty;
+  });
+  const delivery = count > 0 ? DELIVERY_FEE : 0;
+  return {subtotal, delivery, total: subtotal+delivery, count};
+}
+function updateCartUI(){
+  const {subtotal, delivery, total, count} = cartTotals();
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("fbCount").textContent = count;
+  document.getElementById("floatingBar").classList.toggle("show", count>0);
+  document.getElementById("sumSubtotal").textContent = "৳"+subtotal;
+  document.getElementById("sumDelivery").textContent = "৳"+delivery;
+  document.getElementById("sumTotal").textContent = "৳"+total;
+
+  const wrap = document.getElementById("cartItems");
+  if(cart.length===0){
+    wrap.innerHTML = `<div class="empty-cart"><div class="e">🛒</div>আপনার কার্ট খালি<br>মেনু থেকে পছন্দের খাবার যোগ করুন</div>`;
+    return;
+  }
+  wrap.innerHTML = cart.map((c, idx)=>{
+    const linePrice = (c.price + waterPrice(c.water)) * c.qty;
+    const waterTxt = c.water==="half" ? `💧 হাফ লিটার পানি সহ (+৳${WATER_HALF})` : c.water==="full" ? `💧 ১ লিটার পানি সহ (+৳${WATER_FULL})` : "";
+    return `
+    <div class="cart-row">
+      <div>
+        <div class="cn">${c.name}</div>
+        ${waterTxt ? `<div class="cw">${waterTxt}</div>`:""}
+        <div class="qty-ctrl">
+          <button onclick="changeQty(${idx},-1)">−</button>
+          <span>${c.qty}</span>
+          <button onclick="changeQty(${idx},1)">+</button>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="cp num">৳${linePrice}</div>
+        <div class="remove-x" onclick="removeItem(${idx})">🗑️</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+function removeItem(idx){
+  cart.splice(idx,1);
+  playSound(400,0.08);
+  updateCartUI();
+}
+
+/* ================= DRAWER OPEN/CLOSE ================= */
+function openCart(){
+  playSound(650,0.08);
+  document.getElementById("overlay").classList.add("open");
+  document.getElementById("drawer").classList.add("open");
+  updateCartUI();
+}
+function closeCart(){
+  document.getElementById("overlay").classList.remove("open");
+  document.getElementById("drawer").classList.remove("open");
+}
+
+/* ================= TOAST ================= */
+let toastTimer=null;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+}
+
+/* ================= WHATSAPP ORDER ================= */
+function orderViaWhatsApp(){
+  if(cart.length===0){
+    showToast("আগে মেনু থেকে আইটেম যোগ করুন");
+    return;
+  }
+  playSound(1000,0.12);
+  const {subtotal, delivery, total} = cartTotals();
+  let msg = "🍽️ *ফুড কর্নার — নতুন অর্ডার*\n\n";
+  cart.forEach(c=>{
+    const wTxt = c.water==="half" ? " + হাফ লিটার পানি" : c.water==="full" ? " + ১ লিটার পানি" : "";
+    msg += `• ${c.name} x${c.qty}${wTxt} — ৳${(c.price+waterPrice(c.water))*c.qty}\n`;
+  });
+  msg += `\nসাবটোটাল: ৳${subtotal}`;
+  msg += `\nডেলিভারি চার্জ: ৳${delivery}`;
+  msg += `\n*সর্বমোট: ৳${total}*`;
+
+  const payLabel = selectedPayment==="bikash" ? "বিকাশ (Send Money করা হবে)" : "হোয়াটসঅ্যাপে অর্ডার";
+  msg += `\n\nপেমেন্ট মাধ্যম: ${payLabel}`;
+  msg += `\n\nদয়া করে ডেলিভারি ঠিকানা ও ফোন নম্বর জানান।`;
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+}
+
+/* ================= INIT ================= */
+renderCategories();
+renderOffers();
+updateCartUI();
+
+/* ================= INTRO SPLASH SEQUENCE ================= */
+(function runSplash(){
+  const splash = document.getElementById("splash");
+  const l1 = document.getElementById("splashLine1");
+  const l2 = document.getElementById("splashLine2");
+  if(!splash) return;
+  setTimeout(()=>{
+    l1.classList.add("slide-down-out");
+    l2.classList.add("slide-in");
+    playSound(760,0.12);
+  }, 3400);
+  setTimeout(()=>{
+    splash.classList.add("fade-out");
+  }, 3400 + 1900);
+  setTimeout(()=>{
+    splash.remove();
+  }, 3400 + 1900 + 650);
+})();
+</script>
+</body>
+</html>
